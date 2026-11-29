@@ -156,7 +156,7 @@ function GuideMobileHero({ guide, languages, primaryRegion, tDetail }: Omit<Guid
 const MOBILE_TAB_SECTIONS = ['about', 'guide-tours', 'reviews-section'] as const
 type MobileTabSection = (typeof MOBILE_TAB_SECTIONS)[number]
 
-function GuideSectionTabs({ tDetail }: { tDetail: Translate }) {
+function GuideSectionTabs({ tDetail, hasReviews }: { tDetail: Translate; hasReviews: boolean }) {
   const [activeSection, setActiveSection] = useState<MobileTabSection>('about')
 
   useEffect(() => {
@@ -180,7 +180,7 @@ function GuideSectionTabs({ tDetail }: { tDetail: Translate }) {
   const tabs: { id: MobileTabSection; label: string }[] = [
     { id: 'about', label: tDetail('aboutTab') },
     { id: 'guide-tours', label: tDetail('toursTab') },
-    { id: 'reviews-section', label: tDetail('reviewsTab') },
+    ...(hasReviews ? [{ id: 'reviews-section' as const, label: tDetail('reviewsTab') }] : []),
   ]
 
   return (
@@ -275,12 +275,12 @@ export function GuideDetailClient({ guide, reviews }: Props) {
           <GuideMobileHero guide={guide} languages={languages} primaryRegion={primaryRegion} tDetail={tDetail} />
 
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
-            <GuideImageCarousel images={getGuideImages(guide)} alt={guide.name} variant="detail" className="absolute inset-0" />
+            <GuideImageCarousel images={getGuideImages(guide)} alt={guide.name} variant="detail" enableLightbox className="absolute inset-0" />
           </div>
         </div>
 
         {/* Mobile: sticky About / Tours / Reviews section nav */}
-        <GuideSectionTabs tDetail={tDetail} />
+        <GuideSectionTabs tDetail={tDetail} hasReviews={reviews.length > 0} />
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-8 lg:gap-12">
           {/* Left Column - Content */}
@@ -301,7 +301,7 @@ export function GuideDetailClient({ guide, reviews }: Props) {
 
             {/* Image Carousel (desktop — mobile shows its own copy above the fold, near the summary card) */}
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="hidden lg:block relative aspect-[16/9] rounded-2xl overflow-hidden shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
-              <GuideImageCarousel images={getGuideImages(guide)} alt={guide.name} variant="detail" className="absolute inset-0" />
+              <GuideImageCarousel images={getGuideImages(guide)} alt={guide.name} variant="detail" enableLightbox className="absolute inset-0" />
             </motion.div>
 
             {/* Bio */}
@@ -345,11 +345,13 @@ export function GuideDetailClient({ guide, reviews }: Props) {
               </div>
             </div>
 
-            {/* Reviews */}
-            <div id="reviews-section" className="scroll-mt-28">
-              <h2 className="font-display text-xl font-bold mb-3" style={{ color: ACCENT_GREEN }}>{tDetail('reviewsHeading', { name: guide.name })}</h2>
-              <ReviewsList reviews={reviews} guideName={guide.name} />
-            </div>
+            {/* Reviews — hidden entirely when there are none */}
+            {reviews.length > 0 && (
+              <div id="reviews-section" className="scroll-mt-28">
+                <h2 className="font-display text-xl font-bold mb-3" style={{ color: ACCENT_GREEN }}>{tDetail('reviewsHeading', { name: guide.name })}</h2>
+                <ReviewsList reviews={reviews} guideName={guide.name} />
+              </div>
+            )}
 
           </div>
 

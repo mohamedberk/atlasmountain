@@ -257,12 +257,12 @@ export function GuidesPageClient({ guides, regions, cmsData }: Props) {
           {/* Grid */}
           <div>
             {/* Region Pills */}
-            <div className="flex lg:flex-wrap items-center gap-2 mb-5 sm:mb-6 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
               {displayRegions.map((region) => (
                 <button
                   key={region.id}
                   onClick={() => setActiveRegion(region.id)}
-                  className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                  className={`px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
                     activeRegion === region.id
                       ? 'text-white shadow-sm'
                       : 'bg-white text-neutral-600 hover:bg-neutral-100 border border-neutral-200'

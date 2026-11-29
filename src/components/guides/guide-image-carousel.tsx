@@ -4,6 +4,12 @@ import { useCallback, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Lightbox from 'yet-another-react-lightbox'
+import Counter from 'yet-another-react-lightbox/plugins/counter'
+import Thumbnails from 'yet-another-react-lightbox/plugins/thumbnails'
+import 'yet-another-react-lightbox/styles.css'
+import 'yet-another-react-lightbox/plugins/counter.css'
+import 'yet-another-react-lightbox/plugins/thumbnails.css'
 
 interface GuideImageCarouselProps {
   images: string[]
@@ -11,10 +17,13 @@ interface GuideImageCarouselProps {
   variant?: 'card' | 'detail'
   className?: string
   priority?: boolean
+  /** Opens a fullscreen lightbox when the image is clicked */
+  enableLightbox?: boolean
 }
 
-export function GuideImageCarousel({ images, alt, variant = 'card', className = '', priority = false }: GuideImageCarouselProps) {
+export function GuideImageCarousel({ images, alt, variant = 'card', className = '', priority = false, enableLightbox = false }: GuideImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
   const hasMultiple = images.length > 1
 
   const next = useCallback(() => {
@@ -30,7 +39,10 @@ export function GuideImageCarousel({ images, alt, variant = 'card', className = 
   const arrowVisibility = variant === 'card' ? 'opacity-0 group-hover:opacity-100' : ''
 
   return (
-    <div className={`overflow-hidden ${className || 'relative'}`}>
+    <div
+      className={`overflow-hidden ${className || 'relative'} ${enableLightbox ? 'cursor-zoom-in' : ''}`}
+      onClick={enableLightbox ? () => setLightboxOpen(true) : undefined}
+    >
       <AnimatePresence mode="popLayout" initial={false}>
         {images[activeIndex] && (
           <motion.div
@@ -99,6 +111,26 @@ export function GuideImageCarousel({ images, alt, variant = 'card', className = 
             ))}
           </div>
         </>
+      )}
+
+      {enableLightbox && (
+        <Lightbox
+          open={lightboxOpen}
+          close={() => setLightboxOpen(false)}
+          index={activeIndex}
+          on={{ view: ({ index }) => setActiveIndex(index) }}
+          slides={images.map((src) => ({ src, alt }))}
+          plugins={[Counter, Thumbnails]}
+          counter={{ container: { style: { top: 'unset', bottom: 0 } } }}
+          carousel={{ finite: false, padding: '16px', spacing: '30%' }}
+          controller={{ closeOnBackdropClick: true }}
+          animation={{ fade: 250, swipe: 300 }}
+          thumbnails={{ position: 'bottom', width: 80, height: 60, border: 0, gap: 8 }}
+          styles={{
+            container: { backgroundColor: 'rgba(0, 0, 0, 0.95)' },
+            slide: { padding: 0 },
+          }}
+        />
       )}
     </div>
   )
