@@ -745,7 +745,12 @@ export interface Guide {
           | 'Dutch'
           | 'Russian'
           | 'Chinese'
-          | 'Japanese';
+          | 'Japanese'
+          | 'other';
+        /**
+         * Only used when "Other" is selected above
+         */
+        customLanguage?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -1449,6 +1454,7 @@ export interface GuidesSelect<T extends boolean = true> {
     | T
     | {
         language?: T;
+        customLanguage?: T;
         id?: T;
       };
   hostingSince?: T;

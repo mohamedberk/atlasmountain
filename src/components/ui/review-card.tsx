@@ -11,6 +11,7 @@ interface ReviewCardProps {
   review: GuideReview
   readMoreLabel: string
   showLessLabel: string
+  className?: string
 }
 
 function getInitials(name: string): string {
@@ -22,13 +23,13 @@ function getInitials(name: string): string {
     .toUpperCase()
 }
 
-export function ReviewCard({ review, readMoreLabel, showLessLabel }: ReviewCardProps) {
+export function ReviewCard({ review, readMoreLabel, showLessLabel, className = '' }: ReviewCardProps) {
   const [expanded, setExpanded] = useState(false)
   const avatarUrl = review.reviewerAvatar ? getOptimizedImageUrl(review.reviewerAvatar, 'thumbnail') : null
   const tourTitle = typeof review.relatedTour === 'object' && review.relatedTour ? (review.relatedTour as Activity).title : null
 
   return (
-    <div className="bg-white rounded-2xl border border-neutral-100 p-5 shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+    <div className={`bg-white rounded-2xl border border-neutral-100 p-5 shadow-[0_1px_4px_rgba(0,0,0,0.02)] ${className}`}>
       <div className="flex items-start gap-3 mb-3">
         {avatarUrl ? (
           <div className="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0">

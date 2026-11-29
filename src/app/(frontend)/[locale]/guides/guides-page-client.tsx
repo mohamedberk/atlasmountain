@@ -7,6 +7,7 @@ import { Search, Users, MessageCircle, Wand2, ShieldCheck, Heart, Star, Award } 
 import { useTranslations } from 'next-intl'
 import { GuidesGrid } from '@/components/guides/guides-grid'
 import { FAQSection } from '@/components/sections/faq-section'
+import { resolveLanguageLabel } from '@/lib/guide-languages'
 import type { Guide, Category, Media } from '@/payload-types'
 
 const ACCENT_GREEN = '#ff2828'
@@ -60,8 +61,10 @@ export function GuidesPageClient({ guides, regions, cmsData }: Props) {
 
   const languagesInUse = useMemo(() => {
     const set = new Set<string>()
-    guides.forEach((g) => g.languagesSpoken?.forEach((l) => set.add(l.language)))
-    return LANGUAGES.filter((lang) => set.has(lang))
+    guides.forEach((g) => g.languagesSpoken?.forEach((l) => set.add(resolveLanguageLabel(l))))
+    const known = LANGUAGES.filter((lang) => set.has(lang))
+    const custom = Array.from(set).filter((lang) => !LANGUAGES.includes(lang)).sort()
+    return [...known, ...custom]
   }, [guides])
 
   const toggleLanguage = (lang: string) => {
@@ -86,7 +89,7 @@ export function GuidesPageClient({ guides, regions, cmsData }: Props) {
 
     if (selectedLanguages.length > 0) {
       result = result.filter((g) =>
-        g.languagesSpoken?.some((l) => selectedLanguages.includes(l.language))
+        g.languagesSpoken?.some((l) => selectedLanguages.includes(resolveLanguageLabel(l)))
       )
     }
 

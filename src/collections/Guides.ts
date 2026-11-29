@@ -116,7 +116,16 @@ export const Guides: CollectionConfig = {
                     { label: 'Russian', value: 'Russian' },
                     { label: 'Chinese', value: 'Chinese' },
                     { label: 'Japanese', value: 'Japanese' },
+                    { label: 'Other (type below)', value: 'other' },
                   ],
+                },
+                {
+                  name: 'customLanguage',
+                  type: 'text',
+                  admin: {
+                    description: 'Only used when "Other" is selected above',
+                    condition: (_, siblingData) => siblingData?.language === 'other',
+                  },
                 },
               ],
             },

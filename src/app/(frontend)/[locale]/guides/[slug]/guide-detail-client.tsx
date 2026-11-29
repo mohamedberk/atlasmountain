@@ -14,6 +14,7 @@ import { GuideImageCarousel } from '@/components/guides/guide-image-carousel'
 import { GuideToursTabs } from '@/components/guides/guide-tours-tabs'
 import { useSiteSettings } from '@/context/SiteSettingsContext'
 import { getOptimizedImageUrl } from '@/lib/image-utils'
+import { getGuideLanguages } from '@/lib/guide-languages'
 import type { Guide, GuideReview, Activity, Category } from '@/payload-types'
 
 const ACCENT_GREEN = '#ff2828'
@@ -215,7 +216,7 @@ export function GuideDetailClient({ guide, reviews }: Props) {
   const { getWhatsAppLink } = useSiteSettings()
 
   const tours = (guide.tours || []).filter((t): t is Activity => typeof t === 'object')
-  const languages = (guide.languagesSpoken || []).map((l) => l.language)
+  const languages = getGuideLanguages(guide)
   const primaryRegion = (guide.regions || []).find((r): r is Category => typeof r === 'object')
 
   const handleSelectTour = (tour: Activity) => {

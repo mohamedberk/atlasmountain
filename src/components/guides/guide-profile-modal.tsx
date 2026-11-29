@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { RichText } from '@/components/rich-text'
 import { GuideImageCarousel } from './guide-image-carousel'
 import { getOptimizedImageUrl } from '@/lib/image-utils'
+import { getGuideLanguages } from '@/lib/guide-languages'
 import type { Guide } from '@/payload-types'
 
 const ACCENT_GREEN = '#ff2828'
@@ -34,7 +35,7 @@ export function GuideProfileModal({ guide, isOpen, isSelected, onClose, onChoose
   const tDetail = useTranslations('guideDetail')
   const tActivity = useTranslations('activityDetail')
 
-  const languages = (guide.languagesSpoken || []).map((l) => l.language)
+  const languages = getGuideLanguages(guide)
 
   // Lock background scroll while the modal is open
   useEffect(() => {

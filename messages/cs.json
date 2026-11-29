@@ -529,6 +529,8 @@
     "whatsappCta": "Máte dotazy? Napište nám na WhatsApp",
     "whatsappMessage": "Dobrý den! Rád/a bych se zeptal/a na zájezd s {name}.",
     "noReviewsYet": "Pro {name} zatím nejsou žádné recenze.",
+    "reviewsPrev": "Předchozí recenze",
+    "reviewsNext": "Další recenze",
     "noToursYet": "{name} zatím nemá žádné veřejné zájezdy.",
     "customOfferHeading": "Nenašli jste ten pravý výlet? Připravím vám ho na míru.",
     "customOfferSubtext": "Napište mi své zájmy, tempo a termíny a ozvu se vám.",

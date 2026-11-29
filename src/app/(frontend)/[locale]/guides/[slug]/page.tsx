@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { getGuideBySlug, getGuides, getGuideReviews } from '@/lib/payload'
 import { getOptimizedImageUrl } from '@/lib/image-utils'
+import { getGuideLanguages } from '@/lib/guide-languages'
 import { GuideDetailClient } from './guide-detail-client'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
@@ -85,7 +86,7 @@ export default async function GuidePage({ params }: Props) {
       name: guide.name,
       image: getOptimizedImageUrl(guide.avatar, 'hero'),
       description: guide.tagline || undefined,
-      knowsLanguage: (guide.languagesSpoken || []).map((l) => l.language),
+      knowsLanguage: getGuideLanguages(guide),
       ...(guide.isOfficiallyLicensed ? { jobTitle: 'Licensed Tour Guide' } : {}),
     },
   }

@@ -41,7 +41,9 @@ export const GuidePickerField: RelationshipFieldClientComponent = ({ path, field
         tagline: g.tagline as string | null,
         avatarUrl: getThumbnailUrl(g.avatar),
         isOfficiallyLicensed: g.isOfficiallyLicensed as boolean | null,
-        languages: ((g.languagesSpoken as { language: string }[]) || []).map((l) => l.language),
+        languages: ((g.languagesSpoken as { language: string; customLanguage?: string }[]) || []).map((l) =>
+          l.language === 'other' ? l.customLanguage?.trim() || 'Other' : l.language
+        ),
       }))
       setGuides(mapped)
       setLoaded(true)

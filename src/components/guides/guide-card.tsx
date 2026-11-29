@@ -7,6 +7,7 @@ import { NavLink } from '@/components/ui/nav-link'
 import { StarRating } from '@/components/ui/star-rating'
 import { GuideImageCarousel } from './guide-image-carousel'
 import { getOptimizedImageUrl } from '@/lib/image-utils'
+import { getGuideLanguages } from '@/lib/guide-languages'
 import type { Guide } from '@/payload-types'
 
 const ACCENT_GREEN = '#ff2828'
@@ -43,7 +44,7 @@ export function GuideCard({ guide, index = 0 }: GuideCardProps) {
   const tCommon = useTranslations('common')
   const tPage = useTranslations('guidesPage')
 
-  const languages = (guide.languagesSpoken || []).map((l) => l.language)
+  const languages = getGuideLanguages(guide)
 
   return (
     <motion.div variants={cardVariants} custom={index}>

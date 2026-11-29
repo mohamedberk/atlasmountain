@@ -529,6 +529,8 @@
     "whatsappCta": "¿Preguntas? Escríbenos por WhatsApp",
     "whatsappMessage": "¡Hola! Me gustaría preguntar sobre hacer un tour con {name}.",
     "noReviewsYet": "Aún no hay reseñas para {name}.",
+    "reviewsPrev": "Opiniones anteriores",
+    "reviewsNext": "Opiniones siguientes",
     "noToursYet": "{name} todavía no tiene tours públicos listados.",
     "customOfferHeading": "¿No encuentras el tour perfecto? Te preparo uno a medida.",
     "customOfferSubtext": "Cuéntame tus intereses, ritmo y fechas y te responderé.",

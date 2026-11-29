@@ -75,6 +75,25 @@ async function resolveSlugsByLocale(
 }
 
 /**
+ * Guide reviews don't have their own route — they're rendered on their parent
+ * guide's `/guides/[slug]` page. A review document also has no `slug` field
+ * of its own, so `resolveSlugsByLocale` can't resolve anything useful for it
+ * directly; instead, follow its `guide` relationship and resolve that guide's
+ * per-locale slug so the guide's own page gets revalidated when a review is
+ * added, edited, or deleted.
+ */
+async function resolveGuideReviewParentSlugs(
+  payload: Payload,
+  review: { guide?: unknown }
+): Promise<Partial<Record<string, string>>> {
+  const guideId = typeof review?.guide === 'object' && review.guide !== null
+    ? (review.guide as { id?: string | number }).id
+    : (review?.guide as string | number | undefined)
+  if (!guideId) return {}
+  return resolveSlugsByLocale(payload, 'guides', guideId)
+}
+
+/**
  * Revalidate cache tags and paths for a given collection/global slug
  */
 function revalidateForSlug(slug: string, slugsByLocale: Partial<Record<string, string>>, collection?: string) {
@@ -127,6 +146,12 @@ export const revalidateCollectionAfterChange: CollectionAfterChangeHook = async 
   doc,
   req,
 }) => {
+  if (collection.slug === 'guide-reviews') {
+    const slugsByLocale = await resolveGuideReviewParentSlugs(req.payload, doc)
+    revalidateForSlug(collection.slug, slugsByLocale, 'guides')
+    return doc
+  }
+
   const slugsByLocale = await resolveSlugsByLocale(req.payload, collection.slug, doc.id, doc.slug)
   revalidateForSlug(collection.slug, slugsByLocale, collection.slug)
   return doc
@@ -149,10 +174,20 @@ export const revalidateGlobalAfterChange: GlobalAfterChangeHook = async ({
 export const revalidateCollectionAfterDelete = async ({
   collection,
   doc,
+  req,
 }: {
   collection: { slug: string }
   doc: any
+  req?: { payload: Payload }
 }) => {
+  if (collection.slug === 'guide-reviews') {
+    // The guide itself isn't deleted here, only its review, so its slug can
+    // still be resolved live.
+    const slugsByLocale = req?.payload ? await resolveGuideReviewParentSlugs(req.payload, doc) : {}
+    revalidateForSlug(collection.slug, slugsByLocale, 'guides')
+    return doc
+  }
+
   // The document is already gone, so there's no live record to re-fetch
   // per-locale slugs from — fall back to whatever single slug value we have.
   const fallback = typeof doc?.slug === 'string' ? doc.slug : undefined

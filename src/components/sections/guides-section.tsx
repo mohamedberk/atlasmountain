@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import useEmblaCarousel from 'embla-carousel-react'
@@ -24,10 +24,29 @@ export function GuidesSection({ guides }: Props) {
     containScroll: 'trimSnaps',
   })
 
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return
+    setCanScrollPrev(emblaApi.canScrollPrev())
+    setCanScrollNext(emblaApi.canScrollNext())
+  }, [emblaApi])
+
+  useEffect(() => {
+    if (!emblaApi) return
+    onSelect()
+    emblaApi.on('select', onSelect)
+    emblaApi.on('reInit', onSelect)
+  }, [emblaApi, onSelect])
+
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi])
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
 
   if (!guides || guides.length === 0) return null
+
+  // Homepage teaser — only a handful, not the full roster (that's what /guides is for)
+  const displayGuides = guides.slice(0, 4)
 
   return (
     <section className="py-16 md:py-24 bg-[#fafaf9]">
@@ -62,32 +81,38 @@ export function GuidesSection({ guides }: Props) {
           </motion.div>
         </div>
 
+        {/* Arrows */}
+        <div className="flex items-center justify-end gap-2 mb-4">
+          <button
+            onClick={scrollPrev}
+            disabled={!canScrollPrev}
+            aria-label={t('prev')}
+            className="w-9 h-9 rounded-full border border-neutral-200 bg-white flex items-center justify-center text-neutral-700 transition-all hover:bg-neutral-50 disabled:opacity-30 disabled:cursor-not-allowed"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            onClick={scrollNext}
+            disabled={!canScrollNext}
+            aria-label={t('next')}
+            className="w-9 h-9 rounded-full border border-neutral-200 flex items-center justify-center text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            style={{ backgroundColor: ACCENT_GREEN }}
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+
         {/* Carousel */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative group/nav"
+          className="relative"
         >
-          <button
-            onClick={scrollPrev}
-            className="absolute left-0 sm:-left-4 top-[35%] -translate-y-1/2 z-10 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-full border border-neutral-200 flex items-center justify-center hover:bg-white hover:scale-105 transition-all opacity-0 group-hover/nav:opacity-100"
-            aria-label={t('prev')}
-          >
-            <ChevronLeft className="w-5 h-5 text-neutral-900" />
-          </button>
-          <button
-            onClick={scrollNext}
-            className="absolute right-0 sm:-right-4 top-[35%] -translate-y-1/2 z-10 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-full border border-neutral-200 flex items-center justify-center hover:bg-white hover:scale-105 transition-all opacity-0 group-hover/nav:opacity-100"
-            aria-label={t('next')}
-          >
-            <ChevronRight className="w-5 h-5 text-neutral-900" />
-          </button>
-
           <div className="overflow-hidden cursor-grab active:cursor-grabbing" ref={emblaRef}>
             <div className="flex -mx-3">
-              {guides.map((guide, index) => (
+              {displayGuides.map((guide, index) => (
                 <div
                   key={guide.id}
                   className="flex-[0_0_100%] sm:flex-[0_0_55%] md:flex-[0_0_50%] lg:flex-[0_0_33.3333%] min-w-0 px-3"
