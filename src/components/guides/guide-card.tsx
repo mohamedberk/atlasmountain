@@ -109,7 +109,7 @@ export function GuideCard({ guide, index = 0 }: GuideCardProps) {
 
             <NavLink
               href={`/guides/${guide.slug}`}
-              className="inline-flex items-center justify-center h-11 px-6 rounded-xl border-2 text-sm font-semibold transition-all duration-300 self-start hover:bg-opacity-10"
+              className="inline-flex items-center justify-center h-11 px-6 rounded-xl border-2 text-sm font-semibold transition-all duration-300 w-full sm:w-auto sm:self-start hover:bg-opacity-10"
               style={{ borderColor: ACCENT_GREEN, color: ACCENT_GREEN }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = `${ACCENT_GREEN}10`

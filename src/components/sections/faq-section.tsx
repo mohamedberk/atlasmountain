@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Plus, Minus, HelpCircle } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
@@ -78,8 +78,25 @@ export function FAQSection({ faqData, headingFontClassName = 'font-display' }: P
     setOpenIndex(openIndex === index ? null : index)
   }
 
+  const faqStructuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  }
+
   return (
     <section className="py-16 md:py-24 bg-white" id="faq">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -159,30 +176,27 @@ export function FAQSection({ faqData, headingFontClassName = 'font-display' }: P
                   </div>
                 </button>
 
-                {/* Answer */}
-                <AnimatePresence>
-                  {openIndex === index && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-0">
-                        <div className="pl-0 sm:pl-14">
-                          <div
-                            className="w-10 sm:w-12 h-1 rounded-full mb-3 sm:mb-4"
-                            style={{ backgroundColor: `${ACCENT_GREEN}30` }}
-                          />
-                          <p className="text-sm sm:text-base text-neutral-600 leading-relaxed whitespace-pre-line">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Answer — always rendered in the DOM (collapsed via CSS height, not
+                    conditionally mounted) so the full text is present in the server-rendered
+                    HTML for search engines, not only after a visitor clicks to expand it. */}
+                <motion.div
+                  initial={false}
+                  animate={{ height: openIndex === index ? 'auto' : 0, opacity: openIndex === index ? 1 : 0 }}
+                  transition={{ duration: 0.3, ease: 'easeInOut' }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-0">
+                    <div className="pl-0 sm:pl-14">
+                      <div
+                        className="w-10 sm:w-12 h-1 rounded-full mb-3 sm:mb-4"
+                        style={{ backgroundColor: `${ACCENT_GREEN}30` }}
+                      />
+                      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed whitespace-pre-line">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             </motion.div>
           ))}

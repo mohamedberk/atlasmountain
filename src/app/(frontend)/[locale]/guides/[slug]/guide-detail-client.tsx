@@ -282,9 +282,9 @@ export function GuideDetailClient({ guide, reviews }: Props) {
         {/* Mobile: sticky About / Tours / Reviews section nav */}
         <GuideSectionTabs tDetail={tDetail} />
 
-        <div className="grid lg:grid-cols-[1fr_380px] gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-8 lg:gap-12">
           {/* Left Column - Content */}
-          <div className="space-y-8">
+          <div className="space-y-8 min-w-0">
             <div id="about" className="scroll-mt-28">
               <h1 className="sr-only">{guide.name}</h1>
               <div className="hidden lg:flex items-center gap-4 flex-wrap mb-4">
