@@ -218,6 +218,26 @@ export const Guides: CollectionConfig = {
             },
           ],
         },
+        // FAQ Tab
+        {
+          label: 'FAQ',
+          fields: [
+            {
+              name: 'faq',
+              label: 'Questions & Answers',
+              type: 'array',
+              labels: { singular: 'FAQ Item', plural: 'FAQ Items' },
+              admin: {
+                description:
+                  'Shown on this guide\'s page and output as FAQPage structured data for Google. Leave empty to hide the FAQ section.',
+              },
+              fields: [
+                { name: 'question', label: 'Question', type: 'text', required: true, localized: true },
+                { name: 'answer', label: 'Answer', type: 'textarea', required: true, localized: true },
+              ],
+            },
+          ],
+        },
         // Badges & Settings Tab
         {
           label: 'Badges & Settings',

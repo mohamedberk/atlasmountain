@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Award, Globe, MapPin, MessageCircle, ShieldCheck, Star, Users, Zap } from 'lucide-react'
+import { ChevronDown, Award, Globe, MapPin, MessageCircle, ShieldCheck, Star, Users, Zap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { NavLink } from '@/components/ui/nav-link'
 import { StarRating } from '@/components/ui/star-rating'
@@ -350,6 +350,24 @@ export function GuideDetailClient({ guide, reviews }: Props) {
               <div id="reviews-section" className="scroll-mt-28">
                 <h2 className="font-display text-xl font-bold mb-3" style={{ color: ACCENT_GREEN }}>{tDetail('reviewsHeading', { name: guide.name })}</h2>
                 <ReviewsList reviews={reviews} guideName={guide.name} />
+              </div>
+            )}
+
+            {/* FAQ — native <details> keeps every answer in the server-rendered HTML for crawlers */}
+            {guide.faq && guide.faq.length > 0 && (
+              <div id="faq-section" className="scroll-mt-28">
+                <h2 className="font-display text-xl font-bold mb-3" style={{ color: ACCENT_GREEN }}>{tDetail('faqHeading', { name: guide.name })}</h2>
+                <div className="space-y-3">
+                  {guide.faq.map((item, i) => (
+                    <details key={item.id || i} className="group bg-[#fafaf9] border border-neutral-100 rounded-2xl overflow-hidden open:border-red-200">
+                      <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-4 sm:px-5 py-4 [&::-webkit-details-marker]:hidden">
+                        <h3 className="text-sm sm:text-base font-semibold text-neutral-900">{item.question}</h3>
+                        <ChevronDown className="w-5 h-5 flex-shrink-0 text-neutral-500 transition-transform group-open:rotate-180" />
+                      </summary>
+                      <p className="px-4 sm:px-5 pb-4 text-sm sm:text-base text-neutral-600 leading-relaxed whitespace-pre-line">{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
               </div>
             )}
 
