@@ -789,6 +789,16 @@ export interface Guide {
     totalDocs?: number;
   };
   /**
+   * Shown on this guide's page and output as FAQPage structured data for Google. Leave empty to hide the FAQ section.
+   */
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * "Verified Local" badge
    */
   isVerifiedLocal?: boolean | null;
@@ -811,16 +821,6 @@ export interface Guide {
   isActive?: boolean | null;
   isFeatured?: boolean | null;
   displayOrder?: number | null;
-  /**
-   * Shown on this guide's page and output as FAQPage structured data for Google. Leave empty to hide the FAQ section.
-   */
-  faq?:
-    | {
-        question: string;
-        answer: string;
-        id?: string | null;
-      }[]
-    | null;
   seo?: {
     metaTitle?: string | null;
     metaDescription?: string | null;
@@ -1479,6 +1479,13 @@ export interface GuidesSelect<T extends boolean = true> {
       };
   tours?: T;
   reviews?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   isVerifiedLocal?: T;
   respondsQuickly?: T;
   isOfficiallyLicensed?: T;
