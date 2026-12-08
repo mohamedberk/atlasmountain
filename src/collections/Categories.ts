@@ -39,8 +39,9 @@ export const Categories: CollectionConfig = {
       type: 'text',
       required: true,
       unique: true,
+      localized: true,
       admin: {
-        description: 'URL-friendly identifier (auto-generated from name)',
+        description: 'URL-friendly identifier (auto-generated from name). Localized for SEO.',
       },
       hooks: {
         beforeValidate: [

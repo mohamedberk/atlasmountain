@@ -251,7 +251,7 @@ export interface Category {
    */
   name: string;
   /**
-   * URL-friendly identifier (auto-generated from name)
+   * URL-friendly identifier (auto-generated from name). Localized for SEO.
    */
   slug: string;
   /**
