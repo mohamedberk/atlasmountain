@@ -289,6 +289,8 @@ interface Props {
   relatedActivities: Activity[]
 }
 
+const SHOW_GUIDE_PICKER = false
+
 export function ActivityDetailClient({ activity, relatedActivities }: Props) {
   const tNav = useTranslations('activities')
   const tCommon = useTranslations('common')
@@ -957,8 +959,8 @@ export function ActivityDetailClient({ activity, relatedActivities }: Props) {
               </motion.div>
             )}
 
-            {/* Choose a local guide — optional */}
-            {availableGuides.length > 0 && (
+            {/* Choose a local guide — optional. Hidden for now (SHOW_GUIDE_PICKER); code kept intact. */}
+            {SHOW_GUIDE_PICKER && availableGuides.length > 0 && (
               <motion.div
                 variants={staggerContainer}
                 initial="hidden"

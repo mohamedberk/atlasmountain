@@ -44,12 +44,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? '/og-image.jpg'
     : category.image?.url || '/og-image.jpg'
 
+  const seo = (category as any).seo
+  const metaTitle = seo?.metaTitle || `${category.name} | Atlas Mountain Visit`
+  const metaDescription = seo?.metaDescription || category.description || tCategory('defaultMetaDescription', { name: category.name })
+
   return {
-    title: `${category.name} | Atlas Mountain Visit`,
-    description: category.description || tCategory('defaultMetaDescription', { name: category.name }),
+    title: metaTitle,
+    description: metaDescription,
+    keywords: seo?.keywords || undefined,
     openGraph: {
-      title: `${category.name} | Atlas Mountain Visit`,
-      description: category.description || tCategory('defaultOgDescription', { name: category.name }),
+      title: metaTitle,
+      description: seo?.metaDescription || category.description || tCategory('defaultOgDescription', { name: category.name }),
       images: [imageUrl],
       locale: locale,
       type: 'website',

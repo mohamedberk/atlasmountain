@@ -7,6 +7,12 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+// Hides Payload's built-in "API" tab/URL on every collection and global edit page
+const hideAPITab = <T extends { admin?: Record<string, unknown> }>(config: T): T => ({
+  ...config,
+  admin: { ...config.admin, hideAPIURL: true },
+})
+
 // Admin Panel translations (i18n)
 import { en } from '@payloadcms/translations/languages/en'
 import { fr } from '@payloadcms/translations/languages/fr'
@@ -68,7 +74,7 @@ export default buildConfig({
     Bookings,
     BlogPosts,
     ContactSubmissions,
-  ],
+  ].map(hideAPITab),
   globals: [
     SiteSettings,
     HomePage,
@@ -77,7 +83,7 @@ export default buildConfig({
     GuidesPage,
     TermsPage,
     PrivacyPage,
-  ],
+  ].map(hideAPITab),
   // i18n: Admin Panel UI translations
   i18n: {
     supportedLanguages: { en, fr, es, cs },

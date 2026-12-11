@@ -269,6 +269,11 @@ export interface Category {
    * Order for display (lower numbers appear first)
    */
   displayOrder?: number | null;
+  seo?: {
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+    keywords?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -1276,6 +1281,13 @@ export interface CategoriesSelect<T extends boolean = true> {
   icon?: T;
   image?: T;
   displayOrder?: T;
+  seo?:
+    | T
+    | {
+        metaTitle?: T;
+        metaDescription?: T;
+        keywords?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

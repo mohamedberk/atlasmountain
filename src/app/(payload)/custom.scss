@@ -212,42 +212,106 @@ textarea {
   border: none;
 }
 
-/* Tab content padding - align with tab labels */
+/* Indents: only the top-level field list is inset. Nested groups/rows/arrays
+   must NOT add another 40px each, or they stack. */
 .tabs-field__content-wrap {
   padding-left: 40px;
   padding-right: 40px;
 }
 
-/* Fix content being cut off on the left */
-.render-fields {
+.document-fields__fields.render-fields {
   padding-left: 40px;
 }
 
-/* Global edit view - add left margin to content */
+.render-fields .render-fields {
+  padding-left: 0;
+}
+
+/* Nested tabs: don't re-inset */
+.tabs-field .tabs-field .tabs-field__content-wrap {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .global-edit .document-fields {
   padding-left: 40px;
 }
 
-/* Ensure tab panel content has proper padding */
-.tabs-field [role="tabpanel"] {
-  padding-left: 40px;
+/* Primary buttons keep a readable label on the brand colour
+   (Payload's disabled save button was dark text on red) */
+.btn--style-primary,
+.btn--style-primary .btn__label,
+.login .form-submit,
+.doc-controls__save {
+  color: #ffffff !important;
 }
 
 /* Mobile: reduce the 40px paddings so content isn't cramped */
 @media (max-width: 768px) {
   .tabs-field__content-wrap {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left: 0;
+    padding-right: 0;
   }
-  .render-fields {
+  .document-fields__fields.render-fields {
     padding-left: 12px;
     padding-right: 12px;
   }
   .global-edit .document-fields {
     padding-left: 12px;
   }
-  .tabs-field [role="tabpanel"] {
-    padding-left: 12px;
+
+  /* "Last modified / Created" row wraps instead of overflowing */
+  .doc-controls__meta {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .doc-controls__list-item,
+  .doc-controls__value-wrap {
+    max-width: 100%;
+  }
+
+  /* Tab bar scrolls sideways instead of squeezing */
+  .tabs-field__tabs-wrap,
+  .tabs-field__tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Sidebar nav as an overlay drawer below Payload's tablet breakpoint.
+   Fixed in BOTH states, otherwise the closed nav still takes a grid row. */
+@media (max-width: 1024px) {
+  .template-default {
+    grid-template-columns: 1fr !important;
+  }
+
+  .nav {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: clamp(260px, 33vw, 380px) !important;
+    max-width: 85vw;
+    z-index: 100;
+    overflow-y: auto;
+    background: var(--theme-elevation-0);
+    border-right: 1px solid var(--theme-elevation-150);
+  }
+
+  .nav:not(.nav--nav-open) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .nav.nav--nav-open {
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .nav.nav--nav-open .nav__wrap,
+  .nav.nav--nav-open .nav__scroll {
+    width: 100%;
   }
 }
 

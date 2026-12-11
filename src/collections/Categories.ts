@@ -113,6 +113,16 @@ export const Categories: CollectionConfig = {
         description: 'Order for display (lower numbers appear first)',
       },
     },
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'SEO',
+      fields: [
+        { name: 'metaTitle', type: 'text', localized: true },
+        { name: 'metaDescription', type: 'textarea', localized: true },
+        { name: 'keywords', type: 'text', localized: true },
+      ],
+    },
   ],
   hooks: {
     afterChange: [revalidateCollectionAfterChange],
